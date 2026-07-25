@@ -23,7 +23,7 @@ class QuickSort:
     def _quicksort(self, arr, lo, hi, scheme):
         # Sort the items in the array from left to right in place.
         #
-        # We recurse into the smaller partition and loop on the larger one
+        # i recurse into the smaller partition and loop on the larger one
         #  which bounds recursion depth to O(log n)
         # even for a bad pivot -- a bad pivot then costs slow O(n^2) TIME but
         # never a stack overflow.
@@ -56,18 +56,18 @@ class QuickSort:
         pivot = arr[hi]
         # index of smaller element and indicates the right position of pivot found so far
         i = lo - 1
-        # Each time we find an element <= pivot, grow that region by one swap.
+        # Each time i find an element <= pivot, grow that region by one swap.
         for j in range(lo, hi):
             if arr[j] <= pivot:
                 i += 1
                 arr[i], arr[j] = arr[j], arr[i]
-        # Drop the pivot right after we found the partion that <= than the pivot
+        # Drop the pivot right after i found the partion that <= than the pivot
         arr[i + 1], arr[hi] = arr[hi], arr[i + 1]
         return i + 1
 
     def _hoarePartition(self, arr, lo, hi):
         # Hoare scheme using arr[lo] as the pivot. Two pointers move inward
-        # from both ends and swap out-of-place pairs. It does fewer swaps than
+        # from both ends and swap out-of-place pairs. It does feir swaps than
         # Lomuto but does NOT place the pivot in its final position -- it
         # returns a split index j instead.
         pivot = arr[lo]

@@ -5,17 +5,17 @@ import time
 from quicksort import QuickSort
 from randomized_quicksort import RandomizedQuickSort
 
-# Our _quicksort caps its recursion depth at O(log n), but we still raise the
+# _quicksort caps its recursion depth at O(log n), but i still raise the
 # limit to leave generous headroom for the deepest expected splits.
 sys.setrecursionlimit(1 << 20)
 
-# Input sizes for the head-to-head comparison. We keep the top size modest on
+# Input sizes for the head-to-head comparison. i keep the top size modest on
 # purpose: the deterministic variants are O(n^2) on sorted/reverse input, so a
 # very large n would take minutes. These sizes make the quadratic blow-up
 # clearly visible while still finishing quickly.
 SIZES = [1000, 2000, 4000, 8000]
 
-# The four variants under test: two partition schemes x two pivot strategies.
+# The fvariants under test: two partition schemes x two pivot strategies.
 # Deterministic variants come from QuickSort; randomized from RandomizedQuickSort.
 _det = QuickSort()
 _rnd = RandomizedQuickSort()
